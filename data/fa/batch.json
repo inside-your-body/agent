@@ -551,8 +551,10 @@
     "title": "چه میشود اگر برای 1 ماه هر روز آب لیمو بخوریم؟",
     "views": 376175
    },
-   "status": "scripted",
-   "words": 1293
+   "status": "voiced",
+   "words": 1293,
+   "seconds": 514,
+   "chars": 71491
   }
  ],
  "uploads": {},
