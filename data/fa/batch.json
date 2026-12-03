@@ -461,8 +461,10 @@
     "title": "White Foods I'll Never Eat Again",
     "views": 21539199
    },
-   "status": "scripted",
-   "words": 1485
+   "status": "voiced",
+   "words": 1485,
+   "seconds": 598,
+   "chars": 18836
   },
   {
    "id": 32,
