@@ -477,7 +477,7 @@
   },
   {
    "id": 33,
-   "title": "استرس مزمن در بدنت چه می‌کند؟ از ۱ دقیقه تا ۶ ماه",
+   "title": "استرس مزمن در بدنت چه می‌کند؟ از ۲ ثانیه تا ۶ ماه",
    "en": "What chronic stress does inside your body",
    "angle": "کورتیزول، ضربان قلب، گوارش و خواب؛ از واکنش جنگ یا گریز تا فرسودگی ماه‌ها بعد",
    "stamps": "۱ دقیقه، ۳۰ دقیقه، ۱ روز، ۱ هفته، ۱ ماه، ۶ ماه",
@@ -485,7 +485,8 @@
     "title": "What Really Happens Inside Your Body After You Take Antibiotics?",
     "views": 28336954
    },
-   "status": "todo"
+   "status": "scripted",
+   "words": 1557
   },
   {
    "id": 34,
