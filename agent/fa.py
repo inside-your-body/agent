@@ -79,7 +79,8 @@ Most-viewed Persian videos for similar searches (title, channel, views):
 
 Already made (do not repeat closely): {json.dumps(done, ensure_ascii=False)}
 
-Pick the {n} strongest ideas. EVERY topic must be about a DIFFERENT subject: never two topics on the same phenomenon even if
+Pick the {n} strongest ideas: only BIG, high-demand subjects that millions of people search and argue about (owner, Dec 3: "very
+important topics") — nothing niche. EVERY topic must be about a DIFFERENT subject: never two topics on the same phenomenon even if
 the angle differs (e.g. «پرش در خواب» and «حس سقوط در خواب» are the SAME subject; «نوشابه ۶۰ دقیقه بعد» twice is a duplicate); at most
 2 topics about the same food/drink (e.g. water). Mix: habits, foods & drinks Iranians love (tea, rice, bread, sugar, salt, nuts, dates...), fasting, sleep,
 stress, quitting (smoking, sugar, caffeine), common illnesses, body mysteries. Skip music, pranks, kids, religion, gore, sexual content,
@@ -516,7 +517,12 @@ def seo(ep):
   جای فصل‌ها را با {{{{CHAPTERS}}}} بگذار (فقط همین کلمه، بدون عنوان).
 - tags: ۲۰ تا ۲۵ تگ: عبارت‌های جست‌وجوی واقعی فارسی (کوتاه و بلند)، چند نسخه‌ی فینگلیش، و ۳ تا ۴ انگلیسی.
 - hashtags: ۳ هشتگ فارسی (بدون فاصله، با _ به جای فاصله)، اولی کلمه‌ی اصلی.
-JSON: {{"main_keyword": str, "description": str, "tags": [str], "hashtags": [str]}}""", max_tokens=4000)
+- titles: ۶ عنوان مختلف برای ویدیوی بلند: جنجالی، تحریک‌کننده‌ی کنجکاوی، احساسی و پرکلیک (مثل عنوان‌های پربازدیدترین کانال‌های
+  فارسی)، کلمه‌ی اصلی در ابتدا، حداکثر ۶۵ حرف، با عدد یا تضاد یا سؤال یا هشدار؛ دروغ و ادعای پزشکی غلط ممنوع (فقط چیزی که ویدیو واقعاً
+  نشان می‌دهد). به هر عنوان از ۱۰۰ امتیاز بده (نرخ کلیک پیش‌بینی‌شده + سئو) و صادقانه امتیاز بده.
+- short_titles: ۴ عنوان کوتاه (حداکثر ۵۰ حرف) و جنجالی برای Short با امتیاز.
+JSON: {{"main_keyword": str, "description": str, "tags": [str], "hashtags": [str], "titles": [{{"t": str, "score": int}}],
+ "short_titles": [{{"t": str, "score": int}}]}}""", max_tokens=4000)
         if r.get('description') and len(r['description']) > 300: return r
     except Exception as ex: print('seo pack failed', ex)
     return {}
@@ -528,6 +534,9 @@ def package(ep, ep_dir, track, short_track, credit=None):
     sp_ = seo(ep)
     if sp_:
         up.update(description=sp_['description'], tags=sp_.get('tags') or up.get('tags', []), hashtags=sp_.get('hashtags') or up.get('hashtags', []))
+        best = lambda xs, n: max([x for x in xs or [] if isinstance(x, dict) and x.get('t') and len(x['t']) <= n] or [{}], key=lambda x: x.get('score', 0)).get('t')
+        if best(sp_.get('titles'), 70): up['title'] = best(sp_['titles'], 70); print('title chosen:', up['title'])
+        if best(sp_.get('short_titles'), 60) and ep.get('shorts'): ep['shorts'][0]['title'] = best(sp_['short_titles'], 60)
         if sp_.get('main_keyword'): up['main_keyword'] = sp_['main_keyword']
     segs = load(ep_dir / 'segs_long.json')
     chapters, si = [], 0
